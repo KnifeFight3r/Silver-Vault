@@ -1,16 +1,16 @@
-# Silver Vault
+# Silver Stack
 
-Silver Vault is a private silver-collection tracker. Use it to record the coins and bars you own, follow the silver price in euros, and see what your collection is worth.
+Silver Stack is a private silver-collection tracker. Use it to record the coins and bars you own, follow the silver price in euros, and see what your collection is worth.
 
-It is designed for Android and can be installed from your browser as an app. Your collection is stored on your device, not in a Silver Vault online account.
+It is designed for Android and can be installed from your browser as an app. Your collection is stored on your device, not in a Silver Stack online account.
 
-## Open Silver Vault
+## Open Silver Stack
 
 Open the app:
 
 https://knifefight3r.github.io/Silver-Vault/
 
-In Android Chrome, open the browser menu and choose **Install app** or **Add to Home screen**. The wording depends on your browser. Then open Silver Vault from the new home-screen icon.
+In Android Chrome, open the browser menu and choose **Install app** or **Add to Home screen**. The wording depends on your browser. Then open Silver Stack from the new home-screen icon.
 
 ## First use
 
@@ -45,7 +45,7 @@ Tap **Refresh market data** to request a new live quote. The app also checks for
 
 Weight means the gross weight of each coin or bar in grams. Purity is entered as a decimal: for example, use `0.999` for 99.9% silver. Quantity is the number of identical pieces, and **Total paid** is the amount paid for the whole purchase.
 
-For today's purchases, the spot field can use the current quote. For past dates, Silver Vault can fill it using the nearest available preceding daily historical EUR price. You can edit the value yourself. Historical prices are reference prices, not necessarily the exact price you paid.
+For today's purchases, the spot field can use the current quote. For past dates, Silver Stack can fill it using the nearest available preceding daily historical EUR price. You can edit the value yourself. Historical prices are reference prices, not necessarily the exact price you paid.
 
 ### Collection
 
@@ -70,7 +70,7 @@ Export a backup regularly and keep it somewhere safe. To restore it, choose **Im
 
 - Your PIN and collection are not uploaded to GitHub.
 - Purchase records, coin photos and saved market data are stored in the browser on your device, encrypted using AES-GCM.
-- The PIN is used to derive the encryption key. Silver Vault does not have a PIN reset service.
+- The PIN is used to derive the encryption key. Silver Stack does not have a PIN reset service.
 - The app contacts public market-data services to retrieve silver prices. These requests do not include your collection, purchases, PIN or notes.
 - The app does not use an online collection account or cloud database.
 
@@ -85,8 +85,8 @@ The app itself is hosted on GitHub Pages. The source code in this repository is 
 
 Historical chart data is daily reference data, not a stream of intraday prices. The 1-day and 1-week views use recent price snapshots saved while the app is open, when enough snapshots are available. Market feeds can be unavailable or change, so the app may show its last saved quote or cached history.
 
-Silver Vault is a personal tracking tool. Its melt value and gain/loss figures are estimates based on recorded purchases and public spot prices; they do not include dealer premiums, selling fees, taxes or other costs unless you account for them yourself.
+Silver Stack is a personal tracking tool. Its melt value and gain/loss figures are estimates based on recorded purchases and public spot prices; they do not include dealer premiums, selling fees, taxes or other costs unless you account for them yourself.
 
 ## About the app
 
-Silver Vault is a browser-based Progressive Web App (PWA), not a Play Store app. It needs an internet connection to fetch current market prices and receive app updates, but your saved collection can be viewed offline after it has loaded on your device.
+Silver Stack is a browser-based Progressive Web App (PWA), not a Play Store app. It needs an internet connection to fetch current market prices and receive app updates, but your saved collection can be viewed offline after it has loaded on your device.
