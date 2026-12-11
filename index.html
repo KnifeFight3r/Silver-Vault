@@ -185,7 +185,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#46515b 0%,#1a222b 28%,#080c
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const DBKEY='svault.encrypted.v1', METAKEY='svault.meta.v1', PRICEKEY='svault.prices.v1';
-let vault=null, key=null, pinBuffer='', pinMode='unlock', pendingPin='', range='1mo';
+let vault=null, key=null, pinBuffer='', pinMode='unlock', pendingPin='', range='1mo', pinAutoTimer=null, pinBusy=false;
 const enc=new TextEncoder(), dec=new TextDecoder();
 function b64(buf){const bytes=new Uint8Array(buf);let binary='';for(let i=0;i<bytes.length;i++){binary+=String.fromCharCode(bytes[i])}return btoa(binary)}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
@@ -196,9 +196,9 @@ async function save(){localStorage.setItem(DBKEY,JSON.stringify(await encryptVau
 function meta(){try{return JSON.parse(localStorage.getItem(METAKEY)||'null')}catch{return null}}
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 function showApp(){ $('#lockModal').classList.remove('show');$('#app').classList.remove('hidden');$('#tabs').classList.remove('hidden');vault.marketHistory=vault.marketHistory||{};render();const opening=$('#vaultOpening');if(opening){opening.classList.remove('play');void opening.offsetWidth;opening.classList.add('play');setTimeout(()=>{opening.classList.remove('play')},1700)}refreshPrice();loadHistoricalChart(range); }
-function pinUI(){pinBuffer='';$('#pinDots').textContent='○ ○ ○ ○';$('#pinpad').innerHTML='';for(let n=1;n<=9;n++)addPinKey(String(n));addPinKey('⌫');addPinKey('0');addPinKey('✓')}
+function pinUI(){if(pinAutoTimer)clearTimeout(pinAutoTimer);pinAutoTimer=null;pinBusy=false;pinBuffer='';$('#pinDots').textContent='○ ○ ○ ○';$('#pinpad').innerHTML='';for(let n=1;n<=9;n++)addPinKey(String(n));addPinKey('⌫');addPinKey('0')}
 function addPinKey(v){let b=document.createElement('button');b.textContent=v;b.onclick=()=>pinKey(v);$('#pinpad').append(b)}
-async function pinKey(v){if(v==='⌫'){pinBuffer=pinBuffer.slice(0,-1)}else if(v==='✓'){await submitPin();return}else if(pinBuffer.length<8&&/^\d$/.test(v)){pinBuffer+=v}$('#pinDots').textContent='● '.repeat(pinBuffer.length)+'○ '.repeat(Math.max(0,4-pinBuffer.length));}
+async function pinKey(v){if(pinBusy)return;if(pinAutoTimer){clearTimeout(pinAutoTimer);pinAutoTimer=null}if(v==='⌫'){pinBuffer=pinBuffer.slice(0,-1)}else if(pinBuffer.length<8&&/^\d$/.test(v)){pinBuffer+=v}else{return}$('#pinDots').textContent='● '.repeat(pinBuffer.length)+'○ '.repeat(Math.max(0,4-pinBuffer.length));if(pinBuffer.length>=4){const captured=pinBuffer;pinAutoTimer=setTimeout(async()=>{if(pinBuffer===captured&&!pinBusy){pinBusy=true;await submitPin()}},450)}}
 async function submitPin(){
  if(pinMode==='setup1'){if(pinBuffer.length<4){toast('Use at least 4 digits');return}pendingPin=pinBuffer;pinMode='setup2';$('#pinPrompt').textContent='Confirm your new PIN';pinUI();return}
  if(pinMode==='setup2'){if(pinBuffer!==pendingPin){toast('PINs did not match');pinMode='setup1';$('#pinPrompt').textContent='Create a PIN (4–8 digits)';pinUI();return}
