@@ -21,7 +21,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,se
 #startupScreen .vault-wheel{animation:wheelIdle 2.4s linear infinite}
 #startupScreen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
 #vaultOpening{z-index:50;opacity:0;visibility:hidden;pointer-events:none}
-#vaultOpening.play{opacity:1;visibility:visible;pointer-events:auto;animation:overlayOut 1.6s ease forwards}
+#vaultOpening.play{opacity:1;visibility:visible;pointer-events:auto;animation:overlayOut 1.02s ease forwards}
 .vault-scene{position:relative;width:min(78vw,430px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d}
 .vault-frame{position:absolute;inset:0;border-radius:50%;border:17px solid #53616d;background:linear-gradient(145deg,#101820,#05090d);box-shadow:0 0 0 5px #aab4bc,0 0 0 12px #17212a,inset 0 0 0 4px #dce3e955,0 25px 55px #000d}
 .vault-hinge{position:absolute;left:-2.5%;top:19%;height:62%;width:9%;z-index:2;display:flex;flex-direction:column;justify-content:space-between}
@@ -39,14 +39,21 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,se
 .vault-wheel:before,.vault-wheel:after{content:"";position:absolute;left:calc(50% - 5px);top:4%;width:10px;height:92%;border-radius:6px;background:linear-gradient(90deg,#4c5a65,#e4e9ec,#667580);box-shadow:0 2px 4px #0009}
 .vault-wheel:after{transform:rotate(90deg)}
 .vault-handle-core{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e6ecef,#687782 65%,#26323c);border:3px solid #18232c;box-shadow:0 2px 5px #000b}
-#startupScreen .vault-wheel{animation:wheelIdle 5s ease-in-out infinite}
+/* Loading door: visible radial bolts and a quick, continuous handle spin. */
+#startupScreen .vault-wheel{animation:startupWheel .85s linear infinite}
+#startupScreen .vault-hinge{z-index:5}
+#vaultOpening .vault-hinge{z-index:5}
+#startupScreen .vault-bolts{z-index:4}
+#startupScreen .vault-bolt{transition:none}
+#startupScreen.dismiss{transition:opacity .22s ease,visibility .22s ease}
+@keyframes startupWheel{to{transform:rotate(360deg)}}
 /* Locking bolts stay aligned during loading; no sideways idle drift. */
-#vaultOpening.play .vault-wheel{animation:wheelUnlock .38s .05s ease-in-out forwards}
-#vaultOpening.play .vault-bolt.left{animation:boltRetractLeft .42s .42s cubic-bezier(.2,.7,.25,1) forwards}
-#vaultOpening.play .vault-bolt.right{animation:boltRetractRight .42s .42s cubic-bezier(.2,.7,.25,1) forwards}
-#vaultOpening.play .vault-bolt.top{animation:boltRetractTop .42s .42s cubic-bezier(.2,.7,.25,1) forwards}
-#vaultOpening.play .vault-bolt.bottom{animation:boltRetractBottom .42s .42s cubic-bezier(.2,.7,.25,1) forwards}
-#vaultOpening.play .vault-door{animation:doorSwing .68s .88s cubic-bezier(.35,.05,.65,.35) forwards}
+#vaultOpening.play .vault-wheel{animation:wheelUnlock .24s .02s ease-in-out forwards}
+#vaultOpening.play .vault-bolt.left{animation:boltRetractLeft .28s .24s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.right{animation:boltRetractRight .28s .24s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.top{animation:boltRetractTop .28s .24s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.bottom{animation:boltRetractBottom .28s .24s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-door{animation:doorSwing .43s .52s cubic-bezier(.35,.05,.65,.35) forwards}
 @keyframes wheelIdle{0%,100%{transform:rotate(0)}45%{transform:rotate(18deg)}65%{transform:rotate(-8deg)}}
 
 @keyframes wheelUnlock{to{transform:rotate(540deg)}}
@@ -117,7 +124,7 @@ h1{color:#eef3f6}
 </style>
 </head>
 <body>
-<div id="startupScreen" aria-label="Silver Stack loading"><div class="vault-opening-label">SILVER STACK</div><div class="vault-scene"><div class="vault-frame"></div><div class="vault-hinge"><i></i><i></i><i></i></div><div class="vault-door"><div class="vault-handle"><div class="vault-wheel"></div><div class="vault-handle-core"></div></div></div></div></div>
+<div id="startupScreen" aria-label="Silver Stack loading"><div class="vault-opening-label">SILVER STACK</div><div class="vault-scene"><div class="vault-frame"></div><div class="vault-hinge"><i></i><i></i><i></i></div><div class="vault-door"><div class="vault-bolts"><i class="vault-bolt left"></i><i class="vault-bolt right"></i><i class="vault-bolt top"></i><i class="vault-bolt bottom"></i></div><div class="vault-handle"><div class="vault-wheel"></div><div class="vault-handle-core"></div></div></div></div></div>
 <div class="shell">
 <header class="top"><div class="brand"><img class="sigil" src="./icon-192.png" alt="Silver Stack vault logo"><div><div>SILVER STACK</div></div></div><div class="status">● LOCAL MODE</div></header>
 <main id="app" class="hidden">
@@ -297,7 +304,7 @@ $('#importButton').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let b=JSON.parse(await file.text());if(b.format!=='silver-vault-backup'||!b.meta||!b.encrypted)throw Error();let pin=prompt('Enter the PIN used when this backup was created');if(!pin)return;let k=await derive(pin,unb64(b.meta.salt));let v=await decryptVault(b.encrypted,k);if(!confirm('Replace the current vault with this backup?'))return;localStorage.setItem(METAKEY,JSON.stringify(b.meta));localStorage.setItem(DBKEY,JSON.stringify(b.encrypted));key=k;vault=v;render();toast('Backup restored')}catch(err){alert('Could not restore. Check the file and backup PIN.')}e.target.value=''};
 $('#wipeVault').onclick=()=>{if(confirm('Permanently erase the encrypted vault and PIN from this browser? Export a backup first if you need one.')){localStorage.removeItem(DBKEY);localStorage.removeItem(METAKEY);location.reload()}};
 initLock();
-requestAnimationFrame(()=>setTimeout(()=>$('#startupScreen')?.classList.add('dismiss'),1800));
+requestAnimationFrame(()=>setTimeout(()=>$('#startupScreen')?.classList.add('dismiss'),950));
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
 </script>
 </body></html>
