@@ -1,10 +1,10 @@
-const CACHE_NAME = 'silver-stack-shell-v15';
+const CACHE_NAME = 'silver-stack-shell-v16';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './icon-192.png'
+  './ss-mark.svg'
 ];
 
 self.addEventListener('install', event => {
