@@ -14,6 +14,9 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,se
 /* SILVER STACK — mechanical vault animation */
 #startupScreen,#vaultOpening{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#34424e 0%,#151d26 48%,#030609 100%);perspective:1500px}
 #startupScreen{z-index:100;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+#startupScreen .vault-scene{position:absolute;left:50%;top:50%;width:min(78vw,430px);transform:translate(-50%,-50%);margin:0}
+#startupScreen .vault-opening-label{position:absolute;z-index:10;top:calc(env(safe-area-inset-top) + 8vh);left:0;right:0;text-align:center;color:#e3eaf0;font-size:clamp(17px,4vw,22px);font-weight:800;letter-spacing:.28em;text-shadow:0 2px 12px #000b;pointer-events:none}
+#startupScreen .vault-wheel{animation:wheelIdle 2.4s linear infinite}
 #startupScreen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
 #vaultOpening{z-index:50;opacity:0;visibility:hidden;pointer-events:none}
 #vaultOpening.play{opacity:1;visibility:visible;pointer-events:auto;animation:overlayOut 3.5s ease forwards}
@@ -112,7 +115,7 @@ h1{color:#eef3f6}
 </style>
 </head>
 <body>
-<div id="startupScreen" aria-label="Silver Stack loading"><div class="vault-scene"><div class="vault-frame"></div><div class="vault-hinge"><i></i><i></i><i></i></div><div class="vault-door"><div class="vault-bolts"><i class="vault-bolt left"></i><i class="vault-bolt right"></i><i class="vault-bolt top"></i><i class="vault-bolt bottom"></i></div><div class="vault-handle"><div class="vault-wheel"></div><div class="vault-handle-core"></div></div></div></div><div class="vault-opening-label">SILVER STACK</div></div>
+<div id="startupScreen" aria-label="Silver Stack loading"><div class="vault-opening-label">SILVER STACK</div><div class="vault-scene"><div class="vault-frame"></div><div class="vault-hinge"><i></i><i></i><i></i></div><div class="vault-door"><div class="vault-handle"><div class="vault-wheel"></div><div class="vault-handle-core"></div></div></div></div></div>
 <div class="shell">
 <header class="top"><div class="brand"><img class="sigil" src="./icon.svg" alt="Silver Stack vault logo"><div><div>SILVER STACK</div></div></div><div class="status">● LOCAL MODE</div></header>
 <main id="app" class="hidden">
