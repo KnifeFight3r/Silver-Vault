@@ -1,9 +1,10 @@
-const CACHE_NAME = 'silver-stack-shell-v24';
+const CACHE_NAME = 'silver-stack-shell-v25';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-192.png',
   './ss-mark.svg'
 ];
 
