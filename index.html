@@ -178,6 +178,26 @@ input:focus,select:focus,textarea:focus{background:rgba(30,44,57,.68);border-col
  .tabs,.hero,.metric,.panel,.modalbox,.detail{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
+
+/* LIQUID GLASS — visible smoked-glass surfaces, restrained for mobile */
+:root{--glass-line:rgba(222,237,248,.30)}
+body{background:radial-gradient(ellipse at 18% 12%,rgba(151,183,207,.20),transparent 36%),radial-gradient(ellipse at 86% 38%,rgba(111,143,169,.15),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(78,101,122,.13),transparent 46%),linear-gradient(160deg,#17232e 0%,#080e15 58%,#111b25 100%);background-attachment:fixed}
+.hero,.metric,.panel,.modalbox,.detail,.tabs{position:relative;overflow:hidden;border:1px solid var(--glass-line);background:linear-gradient(135deg,rgba(218,233,245,.19),rgba(124,154,177,.10) 34%,rgba(18,30,42,.58));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.055),0 12px 28px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%)}
+.hero{background:linear-gradient(135deg,rgba(205,225,240,.25),rgba(83,111,135,.13) 48%,rgba(10,18,27,.64))}
+.metric,.panel{background:linear-gradient(135deg,rgba(191,214,232,.16),rgba(92,122,147,.075) 48%,rgba(8,15,23,.62))}
+.metric{border-radius:18px}.panel{border-radius:20px}
+.hero:before,.metric:before,.panel:before,.modalbox:before,.detail:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.19),transparent 22%,transparent 68%,rgba(205,226,242,.07))}
+.hero>*,.metric>*,.panel>*,.modalbox>*,.detail>*{position:relative;z-index:1}
+.hero:after{border-color:rgba(226,240,250,.20);box-shadow:0 0 0 18px rgba(205,225,240,.07),0 0 0 38px rgba(205,225,240,.035)}
+.tabs{background:rgba(12,21,30,.78);border:1px solid rgba(220,236,248,.22);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.17)}
+.tabs button.active{background:linear-gradient(145deg,rgba(220,237,249,.20),rgba(118,150,174,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 3px 12px rgba(0,0,0,.12);border:1px solid rgba(225,239,249,.16)}
+.detail{background:linear-gradient(135deg,rgba(174,202,223,.15),rgba(8,16,24,.66))}
+.modalbox{background:linear-gradient(145deg,rgba(61,81,98,.94),rgba(10,18,27,.96))}
+.status,.pill{background:rgba(177,204,224,.13);border-color:rgba(222,237,248,.25)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 13px rgba(0,0,0,.22)}
+.coin-card{border-color:rgba(225,239,249,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 9px 20px rgba(0,0,0,.38)}
+@media(prefers-reduced-transparency:reduce){.hero,.metric,.panel,.modalbox,.detail,.tabs{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
 </style>
 </head>
 <body>
