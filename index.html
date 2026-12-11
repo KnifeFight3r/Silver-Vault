@@ -122,82 +122,15 @@ h1{color:#eef3f6}
 @media(min-width:650px){.coin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:650px){.shell{padding-top:28px}.hero{padding:28px}.grid{gap:14px}}
 
-/* LIQUID GLASS — restrained, dark metallic treatment */
-:root{--glass-edge:rgba(224,237,247,.22);--glass-shadow:rgba(0,0,0,.38)}
-body{background:radial-gradient(ellipse at 12% 8%,rgba(104,143,171,.16),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(113,132,153,.12),transparent 32%),radial-gradient(ellipse at 50% -18%,#46515b 0%,#1a222b 28%,#080c11 72%)}
-.shell{isolation:isolate}
-.hero,.metric,.panel,.modalbox,.detail,.coin-card,.status,.pill,.btn,input,select,textarea,.tabs{
- position:relative;border:1px solid var(--glass-edge);
- background:linear-gradient(145deg,rgba(226,239,249,.105),rgba(120,151,174,.035) 42%,rgba(7,13,20,.48)),rgba(18,28,38,.56);
- -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,255,255,.035),0 12px 30px var(--glass-shadow)
-}
-.hero{border-color:rgba(220,236,248,.30);background:linear-gradient(135deg,rgba(225,240,250,.16),rgba(112,145,170,.07) 48%,rgba(10,17,25,.58))}
-.metric,.panel{background:linear-gradient(145deg,rgba(218,234,246,.095),rgba(96,126,150,.035) 48%,rgba(7,13,20,.56))}
-.hero:before,.metric:before,.panel:before,.modalbox:before,.detail:before,.coin-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.13),transparent 24%,transparent 72%,rgba(198,222,239,.045));opacity:.7}
-.hero:after{opacity:.55}.metric strong,.price{text-shadow:0 1px 18px rgba(220,237,249,.16)}
-.btn{background:linear-gradient(145deg,rgba(224,239,249,.17),rgba(102,131,153,.07) 55%,rgba(9,15,22,.58))}
-.btn.primary{background:linear-gradient(135deg,rgba(247,251,255,.96),rgba(169,188,203,.88) 48%,rgba(220,231,239,.94))}
-.btn:active{transform:translateY(1px);filter:brightness(1.12)}.btn.ghost{background:rgba(160,184,202,.045)}
-.status,.pill{background:rgba(177,201,220,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-input,select,textarea{background:rgba(5,11,17,.42);box-shadow:inset 0 1px 5px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07)}
-input:focus,select:focus,textarea:focus{background:rgba(30,44,57,.68);border-color:rgba(224,239,250,.58);box-shadow:0 0 0 3px rgba(188,216,237,.10),inset 0 1px 0 rgba(255,255,255,.14)}
-.detail{background:linear-gradient(145deg,rgba(175,203,222,.09),rgba(8,15,22,.48))}
-.tabs{background:rgba(7,13,20,.72);border-top:1px solid rgba(222,237,248,.19);box-shadow:0 -8px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.09)}
-.tabs button.active{background:rgba(183,210,231,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.modal{background:rgba(0,4,8,.64);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.modalbox{background:linear-gradient(145deg,rgba(52,69,84,.88),rgba(9,16,24,.92));border-color:rgba(225,239,249,.34)}
-.pinpad button{background:linear-gradient(145deg,rgba(207,227,241,.18),rgba(14,24,34,.55));border:1px solid rgba(224,239,249,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 14px rgba(0,0,0,.2)}
-.coin-card{background:linear-gradient(145deg,rgba(218,231,241,.20),rgba(62,80,96,.18) 30%,rgba(6,12,18,.78))}
-.coin-art{background:radial-gradient(circle at 35% 25%,rgba(158,183,202,.32),rgba(15,24,33,.36) 70%);border-color:rgba(220,236,247,.26)}
-.coin-detail-art .coin-art{background:transparent}
-.toast{background:rgba(32,43,53,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:rgba(224,239,249,.34)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero,.metric,.panel,.modalbox,.detail,.coin-card,.status,.pill,.btn,.tabs{background-color:#17232e}}
-@media(prefers-reduced-transparency:reduce){.hero,.metric,.panel,.modalbox,.detail,.coin-card,.status,.pill,.btn,.tabs{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
-
-/* PERFORMANCE + FIXED NAVIGATION PATCH */
-.tabs{
- position:fixed!important;left:0;right:0;bottom:0;top:auto;
- z-index:30;display:flex;
- -webkit-backdrop-filter:blur(8px) saturate(115%);
- backdrop-filter:blur(8px) saturate(115%);
- transform:translateZ(0);
-}
-.hero,.metric,.panel,.modalbox,.detail{
- -webkit-backdrop-filter:blur(7px) saturate(120%);
- backdrop-filter:blur(7px) saturate(120%);
-}
-.coin-card,.btn,input,select,textarea,.status,.pill{
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-.hero:before,.metric:before,.panel:before,.modalbox:before,.detail:before,.coin-card:before{
- pointer-events:none;
-}
-@media(prefers-reduced-transparency:reduce){
- .tabs,.hero,.metric,.panel,.modalbox,.detail{-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-
-
-/* LIQUID GLASS — visible smoked-glass surfaces, restrained for mobile */
-:root{--glass-line:rgba(222,237,248,.30)}
-body{background:radial-gradient(ellipse at 18% 12%,rgba(151,183,207,.20),transparent 36%),radial-gradient(ellipse at 86% 38%,rgba(111,143,169,.15),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(78,101,122,.13),transparent 46%),linear-gradient(160deg,#17232e 0%,#080e15 58%,#111b25 100%);background-attachment:fixed}
-.hero,.metric,.panel,.modalbox,.detail,.tabs{position:relative;overflow:hidden;border:1px solid var(--glass-line);background:linear-gradient(135deg,rgba(218,233,245,.19),rgba(124,154,177,.10) 34%,rgba(18,30,42,.58));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.055),0 12px 28px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%)}
-.hero{background:linear-gradient(135deg,rgba(205,225,240,.25),rgba(83,111,135,.13) 48%,rgba(10,18,27,.64))}
-.metric,.panel{background:linear-gradient(135deg,rgba(191,214,232,.16),rgba(92,122,147,.075) 48%,rgba(8,15,23,.62))}
-.metric{border-radius:18px}.panel{border-radius:20px}
-.hero:before,.metric:before,.panel:before,.modalbox:before,.detail:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.19),transparent 22%,transparent 68%,rgba(205,226,242,.07))}
-.hero>*,.metric>*,.panel>*,.modalbox>*,.detail>*{position:relative;z-index:1}
-.hero:after{border-color:rgba(226,240,250,.20);box-shadow:0 0 0 18px rgba(205,225,240,.07),0 0 0 38px rgba(205,225,240,.035)}
-.tabs{background:rgba(12,21,30,.78);border:1px solid rgba(220,236,248,.22);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.17)}
-.tabs button.active{background:linear-gradient(145deg,rgba(220,237,249,.20),rgba(118,150,174,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 3px 12px rgba(0,0,0,.12);border:1px solid rgba(225,239,249,.16)}
-.detail{background:linear-gradient(135deg,rgba(174,202,223,.15),rgba(8,16,24,.66))}
-.modalbox{background:linear-gradient(145deg,rgba(61,81,98,.94),rgba(10,18,27,.96))}
-.status,.pill{background:rgba(177,204,224,.13);border-color:rgba(222,237,248,.25)}
-.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 13px rgba(0,0,0,.22)}
-.coin-card{border-color:rgba(225,239,249,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 9px 20px rgba(0,0,0,.38)}
-@media(prefers-reduced-transparency:reduce){.hero,.metric,.panel,.modalbox,.detail,.tabs{-webkit-backdrop-filter:none;backdrop-filter:none}}
-
+/* PERFORMANCE: keep scrolling on the browser's fast compositing path */
+html{scroll-behavior:auto}
+body{background:radial-gradient(ellipse at 50% -18%,#46515b 0%,#1a222b 28%,#080c11 72%);overscroll-behavior-y:contain}
+.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none}
+.hero,.metric,.panel,.modalbox,.detail,.coin-card,.tabs,.modal,.toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.foil{animation:none!important;will-change:auto!important}
+.coin-card{transition:none;transform:translateZ(0)}
+.coin-card:active{transform:scale(.985)}
 </style>
 </head>
 <body>
