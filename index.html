@@ -97,11 +97,12 @@ h1{color:#eef3f6}
 .coin-qty{position:absolute;top:13px;right:13px;z-index:2;border:1px solid #d7e0e7;background:#0b1119df;color:#f4f7f9;border-radius:20px;padding:3px 7px;font-size:10px;box-shadow:0 2px 6px #0009}
 .foil{position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 12%,#ffffff00 25%,#d9eaff55 36%,#ffffffbb 42%,#8bc5ff55 48%,#d7c0ff66 54%,#ffffff22 59%,transparent 70%),radial-gradient(ellipse at var(--foil-x,35%) var(--foil-y,30%),#ffffff55 0%,#a9d8ff22 22%,transparent 55%);background-size:230% 230%,100% 100%;animation:foilSweep 5.5s ease-in-out infinite;will-change:background-position,opacity}
 @keyframes foilSweep{0%,100%{background-position:180% 0,0 0;opacity:.18}50%{background-position:-80% 100%,0 0;opacity:.58}}
-.coin-detail-art{position:relative;width:min(100%,360px);aspect-ratio:1;margin:8px auto 16px;padding:9px;border-radius:20px;background:linear-gradient(145deg,#e1e8ed,#53616d 18%,#101820 43%,#9ba8b2 61%,#101820 82%);box-shadow:0 16px 35px #000b,inset 0 1px 2px #fff}
-.coin-detail-art .coin-art{height:100%;aspect-ratio:auto;transition:transform .65s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d;cursor:pointer}
-.coin-detail-art .foil{border-radius:12px}
-.coin-detail-art.tilt{transition:transform .12s ease-out}
-.coin-detail-art img{width:100%;height:100%;object-fit:contain;pointer-events:none}.coin-detail-art .coin-art.flipped{transform:rotateY(180deg)}.coin-detail-art .coin-art.flipped img{transform:rotateY(180deg)}.coin-side-label{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.coin-detail-art{position:relative;width:min(100%,360px);aspect-ratio:1;margin:8px auto 16px;padding:0;border-radius:0;background:transparent;box-shadow:none;perspective:1000px;overflow:visible}
+.coin-detail-art .coin-art{position:relative;height:100%;aspect-ratio:auto;display:grid;place-items:center;overflow:visible;border:0;border-radius:50%;background:transparent;transition:transform .65s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d;cursor:pointer}
+.coin-detail-art .coin-art img{width:100%;height:100%;object-fit:contain;pointer-events:none;position:relative;z-index:2;filter:drop-shadow(0 5px 2px #0009) drop-shadow(0 12px 9px #000b) drop-shadow(0 0 1px #dce5ec);transform:translateZ(10px)}
+.coin-detail-art .foil{inset:8%;border-radius:50%;z-index:3;mix-blend-mode:screen}
+.coin-detail-art.tilt{transition:transform .12s ease-out;will-change:transform}
+.coin-detail-art .coin-art.flipped{transform:rotateY(180deg)}.coin-detail-art .coin-art.flipped img{transform:translateZ(10px) rotateY(180deg)}.coin-side-label{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .coin-empty{grid-column:1/-1;padding:26px 12px;text-align:center;color:#aab7c2;border:1px dashed #596875;border-radius:12px}
 .coin-detail-title{text-align:center;margin:4px 0 14px}
 .coin-detail-title h2{margin-bottom:3px}
@@ -235,7 +236,7 @@ function showCoin(id){
  m.querySelector('#deleteCoin').onclick=async()=>{if(confirm('Delete this purchase record?')){stopMotion();window.removeEventListener('orientationchange',resetCalibration);document.removeEventListener('visibilitychange',resetCalibration);vault.coins=vault.coins.filter(x=>x.id!==id);await save();m.remove();render();toast('Record deleted')}};
  let artEl=m.querySelector('.coin-detail-art'),motionOn=false,raf=0,baseBeta=null,baseGamma=null,targetX=0,targetY=0,currentX=0,currentY=0;
  const clamp=v=>Math.max(-1,Math.min(1,v));
- const renderTilt=()=>{currentX+=(targetX-currentX)*.12;currentY+=(targetY-currentY)*.12;artEl.style.transform=`perspective(850px) rotateY(${currentX*8}deg) rotateX(${-currentY*8}deg)`;let foil=artEl.querySelector('.foil');if(foil){foil.style.setProperty('--foil-x',`${50+currentX*28}%`);foil.style.setProperty('--foil-y',`${50+currentY*28}%`)}if(motionOn||Math.abs(targetX-currentX)>.001||Math.abs(targetY-currentY)>.001)raf=requestAnimationFrame(renderTilt);else raf=0};
+ const renderTilt=()=>{currentX+=(targetX-currentX)*.12;currentY+=(targetY-currentY)*.12;artEl.style.transform=`perspective(850px) rotateY(${currentX*10}deg) rotateX(${-currentY*10}deg)`;let foil=artEl.querySelector('.foil');if(foil){foil.style.setProperty('--foil-x',`${50+currentX*28}%`);foil.style.setProperty('--foil-y',`${50+currentY*28}%`)}if(motionOn||Math.abs(targetX-currentX)>.001||Math.abs(targetY-currentY)>.001)raf=requestAnimationFrame(renderTilt);else raf=0};
  const animateTilt=()=>{if(!raf)raf=requestAnimationFrame(renderTilt)};
  const stopMotion=()=>{motionOn=false;window.removeEventListener('deviceorientation',orientationHandler,true);if(raf)cancelAnimationFrame(raf);raf=0;targetX=0;targetY=0;animateTilt()};
  const angleDelta=(value,base)=>{let d=value-base;while(d>180)d-=360;while(d< -180)d+=360;return d};
@@ -251,7 +252,15 @@ function showCoin(id){
  startMotion(false);
 
 }
-async function compressPhoto(file){if(!file)return null;if(!file.type.startsWith('image/'))throw Error('Choose an image');let img=await createImageBitmap(file),scale=Math.min(1,1100/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.82)}
+async function compressPhoto(file){if(!file)return null;if(!file.type.startsWith('image/'))throw Error('Choose an image');let img=await createImageBitmap(file),scale=Math.min(1,1100/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);let ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);img.close?.();
+ // Remove only near-white background connected to the image edges, preserving isolated silver highlights on the coin.
+ let w=canvas.width,h=canvas.height,data=ctx.getImageData(0,0,w,h),px=data.data,n=w*h,seen=new Uint8Array(n),queue=new Int32Array(n),head=0,tail=0;
+ const threshold=218,spread=34;
+ const isBackground=i=>{let k=i*4,r=px[k],g=px[k+1],b=px[k+2];return r>threshold&&g>threshold&&b>threshold&&Math.max(r,g,b)-Math.min(r,g,b)<spread};
+ const add=i=>{if(i<0||i>=n||seen[i]||!isBackground(i))return;seen[i]=1;queue[tail++]=i};
+ for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1)}
+ while(head<tail){let i=queue[head++];px[i*4+3]=0;let x=i%w;if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w)}
+ ctx.putImageData(data,0,0);return canvas.toDataURL('image/png')}
 function nav(view){$$('.view').forEach(x=>x.classList.toggle('active',x.id===view));$$('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===view));if(view==='add'){$('#purchaseForm').reset();[['#photoFrontInput','#frontPreview'],['#photoBackInput','#backPreview']].forEach(([input,previewId])=>{let el=$(input),img=$(previewId);el.onchange=async e=>{let f=e.target.files[0];if(!f){img.classList.add('hidden');return}try{img.src=await compressPhoto(f);img.classList.remove('hidden')}catch(err){toast(err.message);e.target.value='';img.classList.add('hidden')}}});
 $('#purchaseForm').date.value=new Date().toISOString().slice(0,10);$('#purchaseSpot').dataset.edited='';$('#purchaseForm').spot.value=vault.spot?.price||'';preview();refreshPrice().then(()=>{if($('#add').classList.contains('active')&&!$('#purchaseSpot').dataset.edited&&vault.spot){$('#purchaseForm').spot.value=vault.spot.price;preview()}});fillSpotForPurchaseDate()}window.scrollTo(0,0)}
 $$('[data-tab]').forEach(b=>b.onclick=()=>nav(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>nav(b.dataset.go));
