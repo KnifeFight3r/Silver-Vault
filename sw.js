@@ -1,4 +1,4 @@
-const CACHE_NAME = 'silver-stack-shell-v34';
+const CACHE_NAME = 'silver-stack-shell-v35';
 const APP_SHELL = [
   './',
   './index.html',
