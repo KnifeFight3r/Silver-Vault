@@ -26,6 +26,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,se
 .vault-door:after{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid #657581;box-shadow:inset 0 0 28px #000b,0 0 0 8px #101820}
 .vault-bolts{position:absolute;inset:0;z-index:4;pointer-events:none}
 .vault-bolt{position:absolute;width:15%;height:5.2%;border-radius:5px;background:linear-gradient(180deg,#edf2f5 0%,#8998a3 32%,#35434e 58%,#c2cbd1 100%);border:2px solid #1b252e;box-shadow:0 3px 6px #000b;transition:transform .35s ease}
+/* Bolts begin in their locked, outward position. Their travel is radial and uses their own axis. */
 .vault-bolt.left{left:5%;top:47.4%}.vault-bolt.right{right:5%;top:47.4%}
 .vault-bolt.top{width:5.2%;height:15%;left:47.4%;top:5%}.vault-bolt.bottom{width:5.2%;height:15%;left:47.4%;bottom:5%}
 .vault-handle{position:absolute;z-index:6;left:50%;top:50%;width:39%;height:39%;transform:translate(-50%,-50%);border-radius:50%;border:8px solid #8796a1;background:radial-gradient(circle at 35% 25%,#52616d,#101820 72%);box-shadow:inset 0 0 0 5px #17212a,0 0 0 4px #c5cdd2,0 8px 18px #0009}
@@ -36,16 +37,19 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,se
 #startupScreen .vault-wheel{animation:wheelIdle 5s ease-in-out infinite}
 /* Locking bolts stay aligned during loading; no sideways idle drift. */
 #vaultOpening.play .vault-wheel{animation:wheelUnlock .85s .15s ease-in-out forwards}
-#vaultOpening.play .vault-bolt.left{animation:boltRetractLeft .65s 1.05s ease-in forwards}
-#vaultOpening.play .vault-bolt.right{animation:boltRetractRight .65s 1.05s ease-in forwards}
-#vaultOpening.play .vault-bolt.top{animation:boltRetractTop .65s 1.05s ease-in forwards}
-#vaultOpening.play .vault-bolt.bottom{animation:boltRetractBottom .65s 1.05s ease-in forwards}
+#vaultOpening.play .vault-bolt.left{animation:boltRetractLeft .8s 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.right{animation:boltRetractRight .8s 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.top{animation:boltRetractTop .8s 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+#vaultOpening.play .vault-bolt.bottom{animation:boltRetractBottom .8s 1.05s cubic-bezier(.2,.7,.25,1) forwards}
 #vaultOpening.play .vault-door{animation:doorSwing 1.35s 1.75s cubic-bezier(.45,.02,.7,.35) forwards}
 @keyframes wheelIdle{0%,100%{transform:rotate(0)}45%{transform:rotate(18deg)}65%{transform:rotate(-8deg)}}
 
 @keyframes wheelUnlock{to{transform:rotate(540deg)}}
-@keyframes boltRetractLeft{to{transform:translateX(-115%)}}\n@keyframes boltRetractRight{to{transform:translateX(115%)}}
-@keyframes boltRetractTop{to{transform:translateY(-115%)}}\n@keyframes boltRetractBottom{to{transform:translateY(115%)}}
+/* Retract each bolt toward the centre: left/right horizontally, top/bottom vertically. */
+@keyframes boltRetractLeft{to{transform:translateX(125%)}}
+@keyframes boltRetractRight{to{transform:translateX(-125%)}}
+@keyframes boltRetractTop{to{transform:translateY(125%)}}
+@keyframes boltRetractBottom{to{transform:translateY(-125%)}}
 @keyframes doorSwing{0%{transform:rotateY(0);filter:brightness(1)}25%{filter:brightness(1.2)}100%{transform:rotateY(-108deg);filter:brightness(.72)}}
 @keyframes overlayOut{0%,82%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#startupScreen .vault-wheel,#startupScreen .vault-bolt,#vaultOpening.play .vault-wheel,#vaultOpening.play .vault-bolt,#vaultOpening.play .vault-door{animation-duration:.01ms;animation-delay:0ms}}
